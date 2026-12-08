@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Railway Reservation System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/signup.css">
+</head>
+<body class="signup-page">
+    <header class="topbar signup-topbar">
+        <a class="brand" href="/" aria-label="Railway home">
+            <span class="brand-mark" aria-hidden="true">▰</span>
+            <span><strong>RAILWAY</strong><small>RESERVATION SYSTEM</small></span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/#home">⌂&nbsp; Home</a>
+            <a href="/#trains">▣&nbsp; Trains</a>
+            <a href="/bookings.html">▤&nbsp; My Bookings</a>
+            <a href="/pnr.html">▤&nbsp; PNR Status</a>
+            <a href="/#contact">⌕&nbsp; Contact Us</a>
+        </nav>
+        <a class="login-button signup-login" href="/login.html"><span aria-hidden="true">♙</span> Login</a>
+        <a class="menu-button" href="/" aria-label="Return home">×</a>
+    </header>
+
+    <main class="signup-main">
+        <div class="signup-backdrop"></div>
+        <section class="signup-intro" aria-label="Create account benefits">
+            <p class="eyebrow">YOUR JOURNEY AWAITS</p>
+            <h1>Create Your Account</h1>
+            <span class="intro-rule"></span>
+            <p class="intro-copy">Sign up and start your journey<br>with ease and comfort.</p>
+            <div class="signup-perks">
+                <article><span class="perk-icon">✓</span><div><strong>Secure &amp; Safe</strong><p>Your data is protected<br>with top security.</p></div></article>
+                <article><span class="perk-icon">ϟ</span><div><strong>Quick Registration</strong><p>Create your account<br>in just a few seconds.</p></div></article>
+                <article><span class="perk-icon">◈</span><div><strong>Easy Booking</strong><p>Book tickets, check PNR<br>and manage bookings easily.</p></div></article>
+            </div>
+        </section>
+
+        <section class="signup-card" aria-labelledby="signupTitle">
+            <div class="signup-emblem" aria-hidden="true">♙+</div>
+            <h2 id="signupTitle">Sign Up</h2>
+            <span class="signup-rule"></span>
+            <p class="signup-subtitle">Create a new account</p>
+            <form id="signupForm" novalidate>
+                <div class="form-grid">
+                    <div class="signup-field"><label for="fullName">Full Name</label><div class="signup-input"><span>♙</span><input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name" required></div></div>
+                    <div class="signup-field"><label for="email">Email Address</label><div class="signup-input"><span>✉</span><input id="email" type="email" placeholder="Enter your email" autocomplete="email" required></div></div>
+                    <div class="signup-field"><label for="mobile">Mobile Number</label><div class="signup-input"><span>⌕</span><input id="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" placeholder="Enter 10 digit mobile number" autocomplete="tel" required></div></div>
+                    <div class="signup-field"><label for="username">Username</label><div class="signup-input"><span>♙</span><input id="username" type="text" placeholder="Choose a username" autocomplete="username" required></div></div>
+                    <div class="signup-field"><label for="signupPassword">Password</label><div class="signup-input"><span>▣</span><input id="signupPassword" type="password" placeholder="Create a password" autocomplete="new-password" required><button type="button" class="password-toggle" data-target="signupPassword" aria-label="Show password">◉</button></div></div>
+                    <div class="signup-field"><label for="confirmPassword">Confirm Password</label><div class="signup-input"><span>▣</span><input id="confirmPassword" type="password" placeholder="Confirm your password" autocomplete="new-password" required><button type="button" class="password-toggle" data-target="confirmPassword" aria-label="Show password">◉</button></div></div>
+                </div>
+                <label class="terms"><input id="terms" type="checkbox" required><span>I agree to the <button type="button">Terms &amp; Conditions</button> and <button type="button">Privacy Policy</button></span></label>
+                <button class="signup-submit" type="submit">Sign Up</button>
+            </form>
+            <div class="signup-divider"><span>OR</span></div>
+            <p class="existing-account">Already have an account? <a href="/login.html">Login</a></p>
+        </section>
+    </main>
+
+    <section class="signup-benefits" aria-label="Railway services">
+        <article><span class="signup-benefit-icon">✓</span><div><h3>Secure Booking</h3><p>100% secure payments and<br>trusted booking experience.</p></div></article>
+        <article><span class="signup-benefit-icon">◈</span><div><h3>Instant Confirmation</h3><p>Get instant booking<br>confirmation on your ticket.</p></div></article>
+        <article><span class="signup-benefit-icon">◷</span><div><h3>Live Train Status</h3><p>Check live running status<br>of your trains.</p></div></article>
+        <article><span class="signup-benefit-icon">◉</span><div><h3>24/7 Support</h3><p>We are here to help you<br>anytime, anywhere.</p></div></article>
+    </section>
+
+    <div class="toast" id="signupToast" role="status"></div>
+    <script src="/signup.js"></script>
+</body>
+</html>

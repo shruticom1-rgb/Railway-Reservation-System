@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway | Reservation System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css?v=5">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#home" aria-label="Railway home">
+            <span class="brand-mark" aria-hidden="true">▰</span>
+            <span><strong>RAILWAY</strong><small>RESERVATION SYSTEM</small></span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+            <a class="active" href="#home">Home</a>
+            <a href="/bookings.html">My Bookings</a>
+            <a href="/pnr.html">PNR Status</a>
+            <a href="#contact">Contact Us</a>
+        </nav>
+        <button class="login-button" id="loginButton"><span aria-hidden="true">●</span> Login</button>
+        <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+    </header>
+
+    <main id="home">
+        <section class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <p class="eyebrow" id="dashboardGreeting">THE JOURNEY STARTS HERE</p>
+                <h1>BOOK YOUR<br><em>TRAIN JOURNEY</em></h1>
+                <p class="hero-copy">Search, book and manage your train tickets<br class="desktop-only"> with ease and comfort.</p>
+            </div>
+            <div class="track-line" aria-hidden="true"></div>
+        </section>
+
+        <section class="search-shell" id="trains">
+            <div class="search-tabs">
+                <div class="tab-icon" aria-hidden="true">▰</div>
+                <strong>TRAIN</strong>
+                <span class="tab-rule"></span>
+            </div>
+            <form class="search-form" id="searchForm">
+                <div class="field station-field">
+                    <label for="from">From</label>
+                    <div class="input-wrap"><span class="input-icon">⌖</span><input id="from" name="from" placeholder="Enter source station" required value="New Delhi"></div>
+                </div>
+                <button type="button" class="swap-button" id="swapButton" title="Swap stations" aria-label="Swap stations">⇄</button>
+                <div class="field station-field">
+                    <label for="to">To</label>
+                    <div class="input-wrap"><span class="input-icon">⌖</span><input id="to" name="to" placeholder="Enter destination station" required value="Mumbai Central"></div>
+                </div>
+                <div class="field date-field">
+                    <label for="journeyDate">Journey Date</label>
+                    <div class="input-wrap"><span class="input-icon">▦</span><input id="journeyDate" name="date" type="date" required></div>
+                </div>
+                <div class="field select-field">
+                    <label for="travelClass">Class</label>
+                    <div class="input-wrap"><span class="input-icon">♧</span><select id="travelClass" name="class"><option>All Classes</option><option>AC First Class</option><option>AC 2 Tier</option><option>Sleeper</option></select></div>
+                </div>
+                <div class="field passenger-field">
+                    <label for="passengers">Passengers</label>
+                    <div class="input-wrap"><span class="input-icon">♙</span><select id="passengers" name="passengers"><option value="1">1 Adult</option><option value="2">2 Adults</option><option value="3">3 Adults</option><option value="4">4 Adults</option></select></div>
+                </div>
+                <button class="search-button" type="submit"><span>⌕</span> SEARCH TRAINS</button>
+            </form>
+        </section>
+
+        <section class="tree-demo-section" aria-label="Find trains using the BST">
+            <div class="tree-demo-header">
+                <div>
+                    <h2>Find Train by Number</h2>
+                </div>
+            </div>
+
+            <div class="tree-demo-panel">
+                <div class="tree-demo-row">
+                    <div class="tree-demo-field">
+                        <label for="treeTrainNumber">Train Number</label>
+                        <input id="treeTrainNumber" type="text" placeholder="Enter train number" inputmode="numeric">
+                    </div>
+                    <button type="button" id="treeSearchButton" class="tree-demo-button primary">Search Train</button>
+                    <button type="button" id="treeSortedButton" class="tree-demo-button secondary">View Trains in Sorted Order</button>
+                </div>
+
+                <div id="treeResult" class="tree-result" aria-live="polite">
+                    <p class="tree-empty">Enter a train number to search the BST.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-section" id="resultsSection" aria-live="polite">
+            <div class="results-heading"><div><p class="eyebrow blue">AVAILABLE TODAY</p><h2>Choose your train</h2></div><span id="resultCount"></span></div>
+            <div id="results" class="results-grid"></div>
+        </section>
+
+        <section class="benefits" aria-label="Why book with us">
+            <article><span class="benefit-icon shield">✓</span><div><h3>Secure Booking</h3><p>100% secure payments and<br>trusted booking experience.</p></div></article>
+            <article><span class="benefit-icon ticket">▤</span><div><h3>Instant Confirmation</h3><p>Get instant booking<br>confirmation on your ticket.</p></div></article>
+            <article><span class="benefit-icon clock">◷</span><div><h3>Live Status</h3><p>Check live running status<br>of your trains.</p></div></article>
+            <article><span class="benefit-icon headset">◉</span><div><h3>24/7 Support</h3><p>We are here to help you<br>anytime, anywhere.</p></div></article>
+        </section>
+
+    </main>
+
+    <footer id="contact"><span>RAILWAY RESERVATION SYSTEM</span><span>Built for comfortable journeys · 2026</span></footer>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/app.js?v=6"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+.bookings-page { background: #f5f8fc; min-height: 100vh; }.bookings-main { max-width: 90%; min-height: calc(100vh - 180px); margin: 0 auto; padding: 65px 0 35px; }.bookings-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 28px; }.bookings-heading h1 { font-family: 'Space Grotesk'; color: #0a1d43; font-size: 40px; margin: 0 0 7px; }.bookings-heading p:not(.eyebrow) { margin: 0; color: #748095; font-size: 14px; }.new-search { border-radius: 5px; padding: 12px 16px; color: #fff; background: #0764d9; text-decoration: none; font-size: 12px; font-weight: 800; }.booking-list { display: grid; gap: 15px; }.booking-card { display: grid; grid-template-columns: 1fr auto; gap: 25px; align-items: center; background: #fff; border: 1px solid #e1e7f0; border-radius: 10px; padding: 23px 26px; box-shadow: 0 8px 24px rgba(23,50,91,.06); }.booking-title { display: flex; align-items: baseline; gap: 10px; }.booking-title h2 { color: #102249; font-family: 'Space Grotesk'; font-size: 21px; margin: 0; }.booking-title span { color: #66748a; font-size: 12px; }.booking-route { display: flex; gap: 30px; align-items: center; margin: 18px 0 11px; font-weight: 800; color: #172a4d; }.booking-route span { display: inline-block; height: 1px; width: 55px; background: #aab5c6; }.booking-details { display: flex; gap: 25px; color: #718096; font-size: 12px; }.booking-details strong { display: block; color: #172a4d; font-size: 13px; margin-top: 4px; }.booking-actions { text-align: right; }.booking-pnr { color: #075bd0; font-family: 'Space Grotesk'; font-size: 18px; font-weight: 700; }.booking-status { display: block; color: #168257; font-size: 11px; font-weight: 800; margin: 5px 0 14px; }.cancel-button { border: 1px solid #e2a0a0; border-radius: 5px; background: white; color: #b33d3d; padding: 9px 13px; font-size: 11px; font-weight: 800; cursor: pointer; }.empty-bookings { background: white; border: 1px dashed #bdc9d9; border-radius: 10px; text-align: center; padding: 75px 20px; color: #718096; }.empty-bookings h2 { color: #15284d; font-family: 'Space Grotesk'; margin: 0 0 8px; }.empty-bookings a { color: #075bd0; font-weight: 800; }.booking-toast { position: fixed; }.bookings-page footer { margin-top: 0; }
+@media (max-width: 680px) { .bookings-main { max-width: calc(100% - 28px); padding-top: 38px; }.bookings-heading { display: block; }.bookings-heading h1 { font-size: 32px; }.new-search { display: inline-block; margin-top: 20px; }.booking-card { grid-template-columns: 1fr; gap: 18px; padding: 18px; }.booking-actions { text-align: left; border-top: 1px solid #edf0f4; padding-top: 15px; }.booking-details { flex-wrap: wrap; gap: 12px 20px; }.booking-route { gap: 15px; }.booking-route span { width: 28px; } }
+
+.booking-route { align-items: end; }
+.booking-route div { min-width: 125px; }
+.booking-route small { display: block; color: #718096; font-size: 11px; font-weight: 500; margin-bottom: 4px; }
+.booking-route strong { display: block; font-size: 16px; }
+.booking-route > span { margin-bottom: 8px; }
+@media (max-width: 680px) { .booking-route div { min-width: 0; flex: 1; }.booking-route > span { width: 28px; } }
+
+.bookings-page [hidden] { display: none !important; }
+.checkout-panel { max-width: 900px; margin: 0 auto; padding: 26px; border: 1px solid #e1e7f0; border-radius: 10px; background: #fff; box-shadow: 0 8px 24px rgba(23,50,91,.06); }
+.checkout-intro { margin-bottom: 22px; }
+.checkout-intro .eyebrow { margin-bottom: 8px; }
+.checkout-intro h2 { margin: 0 0 7px; color: #102249; font-family: 'Space Grotesk'; font-size: 25px; }
+.checkout-intro > p:last-child { margin: 0; color: #748095; font-size: 13px; }
+.checkout-train-summary { margin-bottom: 20px; padding: 16px 18px; border: 1px solid #dce7f5; border-left: 4px solid #0764d9; border-radius: 7px; background: #f7faff; }
+.checkout-train-summary h3 { margin: 0 0 6px; color: #102249; font-family: 'Space Grotesk'; font-size: 18px; }
+.checkout-train-summary p { margin: 0 0 5px; color: #42536e; font-size: 13px; }
+.checkout-train-summary small { color: #748095; font-size: 11px; }
+.checkout-block { margin: 18px 0; padding: 18px; border: 1px solid #e5eaf2; border-radius: 7px; }
+.checkout-block h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 14px; color: #102249; font-family: 'Space Grotesk'; font-size: 17px; }
+.checkout-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.checkout-field { min-width: 0; }
+.checkout-field label, .payment-fields > label { display: block; margin: 0 0 6px 2px; color: #283b5d; font-size: 12px; font-weight: 800; }
+.checkout-field input, .checkout-field select, .payment-fields input { width: 100%; height: 43px; padding: 0 11px; border: 1px solid #d6dce5; border-radius: 5px; background: #fff; color: #18243a; font: inherit; font-size: 13px; }
+.checkout-field input:focus, .checkout-field select:focus, .payment-fields input:focus { outline: 0; border-color: #0764d9; box-shadow: 0 0 0 3px rgba(7,100,217,.12); }
+.fare-summary { display: flex; justify-content: space-between; gap: 14px; padding: 8px 2px; color: #66748a; font-size: 13px; }
+.fare-summary strong { color: #172a4d; }
+.fare-total { margin-top: 5px; padding-top: 13px; border-top: 1px solid #e5eaf2; color: #102249; font-size: 15px; font-weight: 800; }
+.fare-total strong { color: #075bd0; font-size: 17px; }
+.payment-methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; border: 0; }
+.payment-method-card { display: flex; gap: 10px; align-items: flex-start; min-width: 0; padding: 13px; border: 1px solid #dce4ef; border-radius: 6px; background: #fff; cursor: pointer; }
+.payment-method-card:has(input:checked) { border-color: #0764d9; background: #f3f8ff; box-shadow: 0 0 0 1px #0764d9; }
+.payment-method-card input { margin: 3px 0 0; accent-color: #0764d9; }
+.payment-method-card strong, .payment-method-card small { display: block; }
+.payment-method-card strong { color: #172a4d; font-size: 12px; }
+.payment-method-card small { margin-top: 4px; color: #748095; font-size: 10px; line-height: 1.4; }
+.demo-tag { padding: 4px 6px; border-radius: 3px; background: #edf4ff; color: #075bd0; font-family: 'Manrope', sans-serif; font-size: 9px; font-weight: 800; }
+.payment-fields { margin-top: 14px; padding: 14px; border-radius: 5px; background: #f7faff; }
+.payment-fields > p { margin: 8px 0 0; color: #748095; font-size: 11px; }
+.card-fields { grid-template-columns: 2fr 1fr 1fr; }
+.simulate-failure { display: flex; align-items: center; gap: 8px; margin-top: 13px; color: #66748a; font-size: 12px; }
+.simulate-failure input { accent-color: #0764d9; }
+.payment-message { margin: 14px 0; padding: 11px 13px; border-radius: 5px; font-size: 13px; }
+.payment-message.error { border: 1px solid #f0caca; background: #fff7f7; color: #a53030; }
+.payment-message.success { border: 1px solid #bce3d2; background: #f1fbf6; color: #176c4d; }
+.checkout-submit { min-height: 46px; width: 100%; margin-top: 5px; border: 0; border-radius: 6px; background: linear-gradient(135deg, #0960cf, #0750b9); color: #fff; font-size: 13px; font-weight: 800; cursor: pointer; }
+.checkout-submit:hover:not(:disabled) { box-shadow: 0 8px 15px #0750b933; }
+.checkout-submit:disabled { cursor: wait; opacity: .7; }
+.checkout-confirmation { padding: 22px; border: 1px solid #bce3d2; border-radius: 7px; background: #f5fcf8; }
+.checkout-confirmation h2 { margin: 0 0 6px; color: #176c4d; font-family: 'Space Grotesk'; font-size: 24px; }
+.confirmation-message { margin: 0 0 16px; color: #42536e; font-size: 13px; }
+.confirmation-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 18px; }
+.confirmation-details > div { padding: 10px 12px; border: 1px solid #dfede6; border-radius: 5px; background: #fff; }
+.confirmation-details dt { color: #748095; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+.confirmation-details dd { margin: 4px 0 0; color: #172a4d; font-size: 13px; font-weight: 800; overflow-wrap: anywhere; }
+.confirmation-link { display: inline-block; margin: 0 8px 6px 0; padding: 10px 13px; border-radius: 5px; background: #0764d9; color: #fff; text-decoration: none; font-size: 12px; font-weight: 800; }
+.confirmation-link.secondary { border: 1px solid #d6dce5; background: #fff; color: #172a4d; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+@media (max-width: 680px) { .checkout-panel { padding: 17px; }.checkout-fields, .card-fields, .confirmation-details { grid-template-columns: 1fr; }.payment-methods { grid-template-columns: 1fr; }.checkout-block { padding: 13px; } }

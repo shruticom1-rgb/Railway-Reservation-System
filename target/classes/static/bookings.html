@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | Railway Reservation System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css?v=4">
+    <link rel="stylesheet" href="/bookings.css?v=3">
+</head>
+<body class="bookings-page">
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="Railway home"><span class="brand-mark" aria-hidden="true">▰</span><span><strong>RAILWAY</strong><small>RESERVATION SYSTEM</small></span></a>
+        <nav class="nav-links" aria-label="Primary navigation"><a href="/">Home</a><a href="/#trains">Trains</a><a class="active" href="/bookings.html">My Bookings</a><a href="/pnr.html">PNR Status</a><a href="/#contact">Contact Us</a></nav>
+        <button class="login-button" id="accountButton"><span aria-hidden="true">●</span> Account</button>
+        <a class="menu-button" href="/" aria-label="Return home">×</a>
+    </header>
+    <main class="bookings-main">
+        <div class="bookings-heading"><div><p class="eyebrow blue" id="bookingEyebrow">YOUR TRAVEL HISTORY</p><h1 id="bookingTitle">My Bookings</h1><p id="bookingOwner">Reservations for the current user</p></div><a class="new-search" id="bookingActionLink" href="/#trains">+ Book another train</a></div>
+        <section id="checkoutSection" class="checkout-panel" aria-labelledby="checkoutTitle" hidden>
+            <div id="checkoutContent">
+                <div class="checkout-intro"><p class="eyebrow blue">DEMO CHECKOUT</p><h2 id="checkoutTitle">Review and confirm your booking</h2><p>Payment is simulated for demonstration. Do not enter real payment details.</p></div>
+                <div id="checkoutTrainSummary" class="checkout-train-summary" aria-live="polite"></div>
+                <form id="checkoutForm" novalidate hidden>
+                    <section class="checkout-block" aria-labelledby="passengerTitle">
+                        <h3 id="passengerTitle">Passenger Details</h3>
+                        <div class="checkout-fields">
+                            <div class="checkout-field"><label for="checkoutPassengerName">Passenger name</label><input id="checkoutPassengerName" name="passengerName" type="text" maxlength="120" autocomplete="name" required></div>
+                            <div class="checkout-field"><label for="checkoutJourneyDate">Journey date</label><input id="checkoutJourneyDate" name="journeyDate" type="date" required></div>
+                            <div class="checkout-field"><label for="checkoutPassengers">Passengers</label><select id="checkoutPassengers" name="passengers" required><option value="1">1 Adult</option><option value="2">2 Adults</option><option value="3">3 Adults</option><option value="4">4 Adults</option><option value="5">5 Adults</option><option value="6">6 Adults</option></select></div>
+                            <div class="checkout-field"><label for="checkoutTravelClass">Travel class</label><select id="checkoutTravelClass" name="travelClass" required><option>All Classes</option><option>AC First Class</option><option>AC 2 Tier</option><option>Sleeper</option></select></div>
+                        </div>
+                    </section>
+
+                    <section class="checkout-block" aria-labelledby="fareSummaryTitle">
+                        <h3 id="fareSummaryTitle">Fare Summary</h3>
+                        <div class="fare-summary"><span>Fare per passenger</span><strong id="checkoutUnitFare">--</strong></div>
+                        <div class="fare-summary"><span>Passengers</span><strong id="checkoutPassengerCount">--</strong></div>
+                        <div class="fare-summary fare-total"><span>Total fare</span><strong id="checkoutTotalFare">--</strong></div>
+                    </section>
+
+                    <section class="checkout-block" aria-labelledby="paymentTitle">
+                        <h3 id="paymentTitle">Payment Details <span class="demo-tag">DEMO ONLY</span></h3>
+                        <fieldset class="payment-methods">
+                            <legend class="sr-only">Choose a demo payment method</legend>
+                            <label class="payment-method-card"><input type="radio" name="paymentMethod" value="UPI" checked><span><strong>UPI Payment</strong><small>Simulated UPI checkout</small></span></label>
+                            <label class="payment-method-card"><input type="radio" name="paymentMethod" value="CARD"><span><strong>Debit/Credit Card</strong><small>Demo card form only</small></span></label>
+                            <label class="payment-method-card"><input type="radio" name="paymentMethod" value="CASH"><span><strong>Cash Payment</strong><small>Demo cash confirmation</small></span></label>
+                        </fieldset>
+
+                        <div id="upiDetails" class="payment-fields">
+                            <label for="demoUpiId">Demo UPI ID</label>
+                            <input id="demoUpiId" type="text" inputmode="email" placeholder="demo@upi" autocomplete="off">
+                            <p>Demo entry only. This value is not sent to the server or saved.</p>
+                        </div>
+
+                        <div id="cardDetails" class="payment-fields" hidden>
+                            <div class="checkout-fields card-fields">
+                                <div class="checkout-field"><label for="demoCardNumber">Demo card number</label><input id="demoCardNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="23" placeholder="4242 4242 4242 4242"></div>
+                                <div class="checkout-field"><label for="demoCardExpiry">Expiry date</label><input id="demoCardExpiry" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/YY"></div>
+                                <div class="checkout-field"><label for="demoCardCvv">CVV</label><input id="demoCardCvv" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="123"></div>
+                            </div>
+                            <p>Demo fields only. Card details are never sent to the server or saved.</p>
+                        </div>
+
+                        <label id="simulateFailureControl" class="simulate-failure"><input id="simulatePaymentFailure" type="checkbox"><span>Simulate a declined demo payment</span></label>
+                    </section>
+
+                    <p id="paymentMessage" class="payment-message" role="status" hidden></p>
+                    <button id="checkoutSubmit" class="checkout-submit" type="submit" disabled>Pay Now</button>
+                </form>
+            </div>
+            <div id="checkoutConfirmation" class="checkout-confirmation" aria-live="polite" hidden></div>
+        </section>
+        <section id="bookingList" class="booking-list" aria-live="polite"></section>
+    </main>
+    <footer><span>RAILWAY RESERVATION SYSTEM</span><span>Built for comfortable journeys · 2026</span></footer>
+    <div class="toast" id="bookingToast" role="status"></div>
+    <script src="/bookings.js?v=5"></script>
+</body>
+</html>

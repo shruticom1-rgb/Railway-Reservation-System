@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Railway Reservation System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/login.css">
+</head>
+<body class="login-page">
+    <header class="topbar login-topbar">
+        <a class="brand" href="/" aria-label="Railway home">
+            <span class="brand-mark" aria-hidden="true">▰</span>
+            <span><strong>RAILWAY</strong><small>RESERVATION SYSTEM</small></span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/#home">⌂&nbsp; Home</a>
+            <a href="/#trains">▣&nbsp; Trains</a>
+            <a href="#bookings">▤&nbsp; My Bookings</a>
+            <a href="#contact">⌕&nbsp; Contact Us</a>
+        </nav>
+        <a class="login-button login-current" href="/login.html"><span aria-hidden="true">♙</span> Login</a>
+        <a class="menu-button" href="/" aria-label="Return home">×</a>
+    </header>
+
+    <main class="login-main">
+        <div class="login-backdrop"></div>
+        <section class="welcome-panel" aria-label="Welcome message">
+            <p class="eyebrow">YOUR JOURNEY AWAITS</p>
+            <h1>Welcome Back!</h1>
+            <p>Login to continue your<br>journey with us.</p>
+            <span class="welcome-rule"></span>
+        </section>
+
+        <section class="login-card" aria-labelledby="loginTitle">
+            <div class="login-emblem" aria-hidden="true">▰</div>
+            <h2 id="loginTitle">Login</h2>
+            <span class="login-rule"></span>
+            <p class="login-subtitle">Login to access your account</p>
+            <form id="loginForm">
+                <label for="username">Username / Email</label>
+                <div class="login-input"><span aria-hidden="true">♙</span><input id="username" type="text" placeholder="Enter your email or username" autocomplete="username" required></div>
+                <label for="password">Password</label>
+                <div class="login-input"><span aria-hidden="true">▣</span><input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" id="togglePassword" aria-label="Show password">◉</button></div>
+                <div class="login-options"><label class="remember"><input id="remember" type="checkbox" checked><span>Remember Me</span></label><button type="button" class="text-button" id="forgotPassword">Forgot Password?</button></div>
+                <button class="login-submit" type="submit">Login</button>
+            </form>
+            <div class="or-divider"><span>OR</span></div>
+            <button class="create-account" id="createAccount" type="button"><span aria-hidden="true">♙+</span> Create New Account</button>
+        </section>
+    </main>
+
+    <section class="login-benefits" aria-label="Railway services">
+        <article><span class="login-benefit-icon">✓</span><div><h3>Secure Booking</h3><p>100% secure payments and<br>trusted booking experience.</p></div></article>
+        <article><span class="login-benefit-icon">▤</span><div><h3>Instant Confirmation</h3><p>Get instant booking<br>confirmation on your ticket.</p></div></article>
+        <article><span class="login-benefit-icon">◷</span><div><h3>Live Train Status</h3><p>Check live running status<br>of your trains.</p></div></article>
+        <article><span class="login-benefit-icon">◉</span><div><h3>24/7 Support</h3><p>We are here to help you<br>anytime, anywhere.</p></div></article>
+    </section>
+
+    <div class="toast" id="loginToast" role="status"></div>
+    <script src="/login.js?v=2"></script>
+</body>
+</html>

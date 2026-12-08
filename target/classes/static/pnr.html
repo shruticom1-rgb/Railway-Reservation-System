@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNR Status | Railway Reservation System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css?v=4">
+    <link rel="stylesheet" href="/bookings.css?v=2">
+    <style>
+        .pnr-page {
+            min-height: 100vh;
+            background: #eef3f9;
+        }
+        .pnr-shell {
+            max-width: 980px;
+            margin: 48px auto 0;
+            padding: 32px 26px 48px;
+        }
+        .pnr-card {
+            background: #fff;
+            border: 1px solid #dfe7f2;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+            padding: 32px;
+        }
+        .pnr-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+        .pnr-title {
+            margin: 0;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: #152b55;
+            letter-spacing: -0.04em;
+        }
+        .pnr-badge {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            background: #edf5ff;
+            color: #0d5ecb;
+        }
+        .pnr-lookup {
+            background: #f4f8ff;
+            border: 1px solid #dfeafc;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 24px;
+        }
+        .pnr-lookup h2 {
+            margin: 0 0 12px;
+            font-size: 1.1rem;
+            color: #162d57;
+        }
+        .pnr-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .pnr-input {
+            flex: 1 1 260px;
+            min-width: 180px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #cddbf1;
+            background: white;
+            font-size: 1rem;
+            color: #17315b;
+        }
+        .pnr-submit {
+            border: none;
+            border-radius: 12px;
+            padding: 12px 18px;
+            background: #0c67da;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .pnr-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(180px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+        .pnr-field {
+            background: #f7f9fc;
+            border: 1px solid #e3ebf6;
+            border-radius: 14px;
+            padding: 16px 18px;
+        }
+        .pnr-label {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #567;
+            margin-bottom: 8px;
+        }
+        .pnr-value {
+            font-size: 1.05rem;
+            color: #172a4d;
+            font-weight: 700;
+        }
+        .pnr-status {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            background: #eafaf3;
+            color: #1d7d4f;
+            border-radius: 999px;
+            padding: 8px 12px;
+        }
+        .pnr-status.cancelled {
+            background: #fdecec;
+            color: #c84040;
+        }
+        .pnr-actions {
+            margin-top: 28px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .pnr-button {
+            border: none;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-weight: 700;
+            cursor: pointer;
+            background: #0c67da;
+            color: white;
+        }
+        .pnr-button.secondary {
+            background: #edf0f6;
+            color: #1b355d;
+        }
+        .pnr-empty {
+            text-align: center;
+            padding: 28px 18px;
+            color: #334c73;
+        }
+        @media (max-width: 640px) {
+            .pnr-grid {
+                grid-template-columns: 1fr;
+            }
+            .pnr-card {
+                padding: 22px 18px;
+            }
+        }
+    </style>
+</head>
+<body class="pnr-page">
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="Railway home"><span class="brand-mark" aria-hidden="true">▰</span><span><strong>RAILWAY</strong><small>RESERVATION SYSTEM</small></span></a>
+        <nav class="nav-links" aria-label="Primary navigation"><a href="/">Home</a><a href="/#trains">Trains</a><a href="/bookings.html">My Bookings</a><a class="active" href="/pnr.html">PNR Status</a><a href="/#contact">Contact Us</a></nav>
+        <a class="login-button" href="/bookings.html"><span aria-hidden="true">●</span> My Bookings</a>
+        <a class="menu-button" href="/" aria-label="Return home">×</a>
+    </header>
+
+    <main class="pnr-shell">
+        <section class="pnr-card" aria-live="polite">
+            <div class="pnr-header">
+                <h1 class="pnr-title">PNR Status</h1>
+                <span class="pnr-badge" id="pnrBadge">Checking...</span>
+            </div>
+
+            <div class="pnr-lookup">
+                <h2>Check a booking by PNR</h2>
+                <form class="pnr-form" id="pnrLookupForm">
+                    <input class="pnr-input" id="pnrInput" type="text" maxlength="20" placeholder="Enter PNR number" aria-label="PNR number">
+                    <button class="pnr-submit" type="submit">Check Status</button>
+                </form>
+            </div>
+
+            <div id="pnrData"></div>
+            <div class="pnr-actions">
+                <button class="pnr-button secondary" type="button" onclick="window.location.href='/bookings.html'">Back to bookings</button>
+                <button class="pnr-button" type="button" onclick="window.location.href='/'">Book another train</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const pnrBadge = document.querySelector('#pnrBadge');
+        const pnrData = document.querySelector('#pnrData');
+        const pnrInput = document.querySelector('#pnrInput');
+        const pnrLookupForm = document.querySelector('#pnrLookupForm');
+        const params = new URLSearchParams(window.location.search);
+        const initialPnr = params.get('pnr');
+
+        async function loadPnrStatus(selectedPnr) {
+            const pnr = (selectedPnr || '').trim();
+            if (!pnr) {
+                pnrData.innerHTML = '<div class="pnr-empty"><h2>No PNR selected</h2><p>Enter a PNR number above to check your ticket status.</p></div>';
+                pnrBadge.textContent = 'Missing';
+                return;
+            }
+
+            pnrInput.value = pnr;
+            try {
+                const response = await fetch(`/api/reservations/pnr/${encodeURIComponent(pnr)}`);
+                if (!response.ok) throw new Error('PNR not found');
+                const booking = await response.json();
+                const statusClass = (booking.status || '').toLowerCase() === 'cancelled' ? 'cancelled' : '';
+                pnrBadge.textContent = booking.pnr;
+                pnrData.innerHTML = `
+                    <div class="pnr-grid">
+                        <div class="pnr-field"><span class="pnr-label">Train</span><span class="pnr-value">${booking.trainName || 'Railway Reservation'}</span></div>
+                        <div class="pnr-field"><span class="pnr-label">Train Number</span><span class="pnr-value">${booking.trainNumber || '-'}</span></div>
+                        <div class="pnr-field"><span class="pnr-label">Passenger</span><span class="pnr-value">${booking.passengerName || '-'}</span></div>
+                        <div class="pnr-field"><span class="pnr-label">Journey Date</span><span class="pnr-value">${booking.journeyDate || '-'}</span></div>
+                        <div class="pnr-field"><span class="pnr-label">Class</span><span class="pnr-value">${booking.travelClass || 'All Classes'}</span></div>
+                        <div class="pnr-field"><span class="pnr-label">Seats</span><span class="pnr-value">${booking.seats && booking.seats.length ? booking.seats.join(', ') : 'Waiting list'}</span></div>
+                        <div class="pnr-field"><span class="pnr-label">Passengers</span><span class="pnr-value">${booking.passengerCount || 1}</span></div>
+                        <div class="pnr-field"><span class="pnr-label">Fare</span><span class="pnr-value">₹${Number(booking.fare || 0).toLocaleString('en-IN')}</span></div>
+                    </div>
+                    <div class="pnr-status ${statusClass}">${booking.status || 'CONFIRMED'}</div>
+                `;
+            } catch (error) {
+                pnrBadge.textContent = 'Not found';
+                pnrData.innerHTML = '<div class="pnr-empty"><h2>PNR not found</h2><p>We could not find this reservation in the booking database.</p></div>';
+            }
+        }
+
+        pnrLookupForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const selectedPnr = pnrInput.value.trim();
+            if (!selectedPnr) {
+                pnrData.innerHTML = '<div class="pnr-empty"><h2>Enter a PNR</h2><p>Please type a valid PNR number to continue.</p></div>';
+                pnrBadge.textContent = 'Missing';
+                return;
+            }
+            const url = new URL(window.location.href);
+            url.searchParams.set('pnr', selectedPnr);
+            window.history.replaceState({}, '', url);
+            loadPnrStatus(selectedPnr);
+        });
+
+        if (initialPnr) {
+            loadPnrStatus(initialPnr);
+        } else {
+            pnrData.innerHTML = '<div class="pnr-empty"><h2>No PNR selected</h2><p>Enter a PNR number above to check your ticket status.</p></div>';
+            pnrBadge.textContent = 'Ready';
+        }
+    </script>
+</body>
+</html>
